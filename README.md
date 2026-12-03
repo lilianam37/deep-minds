@@ -11,7 +11,7 @@ is the more harmful mistake, **recall on the phishing class** is our main metric
 
 Our midterm showed that with all 50 of the dataset's numeric features, even logistic
 regression is almost perfect (99.98% validation accuracy). Many of those features also need
-the web page itself to be downloaded. So the final project asks a harder and more realistic
+the web page itself to be downloaded. So the final project asks a different
 question:
 
 > **When only the URL is available, does a neural network that reads the raw URL text
@@ -35,8 +35,8 @@ All models use the same rows and splits and are scored by the same function.
 |---|---|---|
 | Logistic Regression | 22 hand-crafted URL features | Baseline |
 | Random Forest | 22 hand-crafted URL features | Strong non-neural model |
-| MLP (PyTorch) | 22 hand-crafted URL features | Neural network on features |
-| Character-level CNN (PyTorch) | Raw URL text | Neural network that learns its own URL representation |
+| MLP| 22 hand-crafted URL features | Neural network on features |
+| Character-level CNN| Raw URL text | Neural network that learns its own URL representation |
 
 **How URLs become numbers.**
 - *Feature models:* use the 22 numbers the dataset authors computed from each URL
@@ -47,8 +47,6 @@ All models use the same rows and splits and are scored by the same function.
   3. An embedding layer learns a vector for each character.
   4. 1D convolutions (widths 3, 5, 7) find character patterns.
 
-Architecture diagrams for all four models are in [`diagrams/`](diagrams/).
-
 ## Experimental protocol
 
 - **Split:** 70 / 15 / 15 train / validation / test, stratified, `random_state = 42`
@@ -56,13 +54,12 @@ Architecture diagrams for all four models are in [`diagrams/`](diagrams/).
 - **No leakage:**
   - The feature scaler and the CNN's character vocabulary are fit on the training rows only.
   - All tuning uses the validation split.
-  - The test split is used **once**, by `week3/10_whitney_final_test`.
 - **Logging:** every run appends one row to `results_log.csv` with the model, the split,
   every hyperparameter and every metric (accuracy, precision, recall, F1, ROC-AUC, PR-AUC,
   false positives, false negatives).
 - **Hyperparameter sweeps:** LR (C), RF (number of trees × depth), MLP (size × dropout),
   CNN (kernel sizes, embedding size, filters, max URL length, one setting at a time).
-- **Component Testing:**
+- **Ablation Testing:**
   - Feature models without `URLSimilarityIndex`
   - CNN with `http(s)://` and `www.` stripped from the URL
   - CNN with no convolution layers
@@ -79,16 +76,15 @@ deep-minds/
 │   ├── project_utils.py     # features list, data loading, URL encoding, evaluate_model, log_result
 │   └── torch_models.py      # MLP, CharCNN, training loop with early stopping
 ├── notebooks/
-│   ├── midterm_results/             # original 50-feature experiments (LR, RF, Keras MLP)
+│   ├── midterm_results/             # original 50-feature experiments (LR, RF, MLP)
 │   ├── week1/ … week4/      # final project notebooks, named step_owner_task
-├── diagrams/                # architecture diagrams (PDF + PNG)
 ├── reports/                 # project proposal and midterm
-└── results/                 # results_log.csv, final_test_results.csv, figures/
+└── results/                 #results files
 ```
 
 ## Setup
 
-1. Open the notebooks in **Google Colab**. For anything that trains the MLP or CNN, turn on
+1. Open the notebooks in **Google Colab**. (You can do this by replacing github.com/ with colab.research.google.com/github/ in the notebook's address). For anything that trains the MLP or CNN, turn on
    the GPU: Runtime → Change runtime type → T4 GPU.
 2. In Google Drive, create the folder `MyDrive/DeepMinds/` and put these in it:
    - `PhiUSIIL_Phishing_URL_Dataset.csv` (from the UCI link above)
@@ -97,7 +93,7 @@ deep-minds/
 
 ## How to reproduce the results
 
-Run the notebooks in this order. Each one reads the files the earlier ones saved.
+Run the notebooks in this order. Notebooks save their outputs to MyDrive/DeepMinds/, so run them in order using the same Google account. 
 
 | Step | Notebook | Output |
 |---|---|---|
@@ -118,21 +114,8 @@ Run the notebooks in this order. Each one reads the files the earlier ones saved
 The midterm notebooks in `notebooks/midterm/` reproduce the earlier 50-feature results and
 are not needed for the final results.
 
-## Results
-
-*To be filled in after `week3/10_whitney_final_test` is run.*
-
-| Model (test split) | Accuracy | Precision | Recall | F1 | Missed phishing | False alarms |
-|---|---|---|---|---|---|---|
-| Logistic Regression | | | | | | |
-| Random Forest | | | | | | |
-| MLP | | | | | | |
-| Char-CNN | | | | | | |
-
-Final settings for each model: see the `final` rows in `results/results_log.csv`.
-
 ## Use of AI tools
 
-We used Claude to help plan timing for the remaining work, and draft the architecture diagrams. The team ran every
+We used Claude to help research and plan timing for the remaining work. The team ran every
 experiment, debugged and verified the code, chose the final settings, and wrote all analysis
 and conclusions.
