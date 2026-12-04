@@ -71,7 +71,6 @@ All models use the same rows and splits and are scored by the same function.
 ```
 deep-minds/
 ├── README.md
-├── requirements.txt
 ├── shared/
 │   ├── project_utils.py     # features list, data loading, URL encoding, evaluate_model, log_result
 │   └── torch_models.py      # MLP, CharCNN, training loop with early stopping
@@ -90,6 +89,10 @@ deep-minds/
    - `PhiUSIIL_Phishing_URL_Dataset.csv` (from the UCI link above)
    - `shared/project_utils.py` and `shared/torch_models.py` from this repo
 3. Each notebook's first cell mounts Drive and adds that folder to the Python path.
+
+## Dependencies
+
+Python 3 with: pandas, numpy, scikit-learn, torch (PyTorch), matplotlib, and gradio (demo only). All of these do come preinstalled in Google Colab except gradio, which notebook 13 installs itself (`%pip install -q gradio`).
 
 ## How to reproduce the results
 
@@ -113,6 +116,8 @@ Run the notebooks in this order. Notebooks save their outputs to MyDrive/DeepMin
 
 The midterm notebooks in `notebooks/midterm/` reproduce the earlier 50-feature results and
 are not needed for the final results.
+
+Feature-model results reproduce exactly. CNN results may differ by a few errors between runs because GPU training is not fully deterministic, even with fixed seeds.
 
 ## Use of AI tools
 
