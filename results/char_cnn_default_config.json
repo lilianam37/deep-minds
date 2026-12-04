@@ -1,0 +1,18 @@
+{
+  "max_len": 200,
+  "embed_dim": 32,
+  "filters": 64,
+  "kernel_sizes": [
+    3,
+    5,
+    7
+  ],
+  "dropout": 0.3,
+  "hidden": 64,
+  "use_conv": true,
+  "strip_prefix": false,
+  "lr": 0.001,
+  "batch_size": 256,
+  "max_epochs": 20,
+  "patience": 3
+}
